@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: todo_app
+    ports:
+      - "5433:5432"
+    volumes:
+      - todo_app_postgres:/var/lib/postgresql/data
+
+volumes:
+  todo_app_postgres:

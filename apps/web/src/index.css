@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color: #172033;
+  background: #f7f8fc;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e2e8f0;
+  background: #0b1120;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #9db8ff;
+  outline-offset: 3px;
+}
+
+.auth-aside-pattern {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgb(255 255 255 / 13%) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 18%, transparent 0 110px, rgb(255 255 255 / 8%) 111px 112px, transparent 113px),
+    radial-gradient(circle at 82% 18%, transparent 0 160px, rgb(255 255 255 / 7%) 161px 162px, transparent 163px);
+}
+
+.auth-input {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #dfe3ec;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0 14px;
+  color: #172033;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.auth-input::placeholder {
+  color: #a0a8b8;
+}
+
+.auth-input:hover {
+  border-color: #b7c1d3;
+}
+
+.auth-input:focus {
+  border-color: #5578e8;
+  box-shadow: 0 0 0 4px rgb(85 120 232 / 12%);
+  outline: none;
+}
+
+.auth-input[aria-invalid="true"] {
+  border-color: #d84054;
+}
+
+.primary-button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: #315ce8;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #244bd0;
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+:root[data-theme="dark"] body {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .bg-white {
+  background-color: #111827;
+}
+
+:root[data-theme="dark"] [class~="bg-[#f7f8fc]"] {
+  background-color: #0b1120;
+}
+
+:root[data-theme="dark"] .bg-slate-50,
+:root[data-theme="dark"] .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+:root[data-theme="dark"] .bg-blue-50 {
+  background-color: #172554;
+}
+
+:root[data-theme="dark"] .bg-emerald-50 {
+  background-color: #052e2b;
+}
+
+:root[data-theme="dark"] .bg-rose-50 {
+  background-color: #3f1d2b;
+}
+
+:root[data-theme="dark"] .bg-amber-50 {
+  background-color: #3f2a0a;
+}
+
+:root[data-theme="dark"] .bg-gradient-to-br {
+  background-image: linear-gradient(135deg, #172554, #111827);
+}
+
+:root[data-theme="dark"] .border-slate-100,
+:root[data-theme="dark"] .border-slate-200,
+:root[data-theme="dark"] .border-blue-100 {
+  border-color: #334155;
+}
+
+:root[data-theme="dark"] .border-rose-200 {
+  border-color: #7f1d1d;
+}
+
+:root[data-theme="dark"] .border-amber-200 {
+  border-color: #854d0e;
+}
+
+:root[data-theme="dark"] .text-slate-900 {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .text-slate-800,
+:root[data-theme="dark"] .text-slate-700 {
+  color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .text-slate-600 {
+  color: #b6c2d2;
+}
+
+:root[data-theme="dark"] .text-slate-500,
+:root[data-theme="dark"] .text-slate-400 {
+  color: #94a3b8;
+}
+
+:root[data-theme="dark"] .text-rose-700,
+:root[data-theme="dark"] .text-rose-600 {
+  color: #fda4af;
+}
+
+:root[data-theme="dark"] .text-amber-800 {
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .hover\:bg-slate-50:hover,
+:root[data-theme="dark"] .hover\:bg-slate-100:hover {
+  background-color: #293548;
+}
+
+:root[data-theme="dark"] .hover\:bg-blue-50:hover {
+  background-color: #1e3a8a;
+}
+
+:root[data-theme="dark"] .hover\:bg-rose-50:hover {
+  background-color: #881337;
+}
+
+:root[data-theme="dark"] .auth-input {
+  border-color: #475569;
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .auth-input:hover {
+  border-color: #64748b;
+}
