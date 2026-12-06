@@ -141,3 +141,24 @@ docker compose down
 - Access tokens are stored in browser `sessionStorage` and are cleared from this browser tab on sign-out. As with other JavaScript-readable storage, an XSS issue could expose a token.
 - Use a unique, randomly generated `JWT_SECRET` and managed secrets for any hosted environment.
 - Do not use the local Docker Compose database credentials in production.
+
+## Production deployment
+
+The repository includes deployment manifests for the recommended free-tier architecture:
+
+- `vercel.json` builds the Vite frontend.
+- `render.yaml` describes the Dockerized Express API service.
+- Neon provides the managed PostgreSQL database.
+- `.github/workflows/ci.yml` runs tests, builds, and lint checks on pull requests and pushes to `main`.
+
+Before deploying:
+
+1. Create a Neon PostgreSQL database and copy its connection string.
+2. Create a Render web service from this repository using `render.yaml`.
+3. Set Render `DATABASE_URL` to the Neon connection string and `WEB_ORIGIN` to the Vercel frontend origin.
+4. Create a Vercel project for `apps/web` or import this repository and use `vercel.json`.
+5. Set Vercel `VITE_API_URL` to `https://<render-service>/api`.
+6. Run `pnpm deploy:migrate` with `DATABASE_URL` set to the Neon connection string.
+7. Redeploy the API and frontend after environment variables are applied.
+
+Never commit the Neon URL, Render secrets, or JWT secret. GitHub Actions should verify tests and builds but should not contain production credentials.

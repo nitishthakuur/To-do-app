@@ -1,29 +1,27 @@
 FROM node:22-alpine AS build
 
-WORKDIR /app
+WORKDIR /app/apps/api
 
-RUN corepack enable
+COPY apps/api/package.json ./package.json
+RUN npm install --include=dev
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/api/package.json apps/api/package.json
-COPY packages/shared/package.json packages/shared/package.json
+COPY apps/api/tsconfig.json ./tsconfig.json
+COPY apps/api/src ./src
+COPY apps/api/prisma ./prisma
+COPY tsconfig.base.json /app/tsconfig.base.json
 
-RUN pnpm install --filter @todo-app/api --filter @todo-app/shared --frozen-lockfile
-
-COPY tsconfig.base.json ./
-COPY apps/api apps/api
-COPY packages/shared packages/shared
-
-RUN pnpm --filter @todo-app/shared build
-RUN pnpm --filter @todo-app/api build
+RUN npx prisma generate
+RUN npx tsc -p tsconfig.json
 
 FROM node:22-alpine AS runtime
 
-WORKDIR /app
+WORKDIR /app/apps/api
 
 ENV NODE_ENV=production
 
+COPY --from=build /app/apps/api/node_modules ./node_modules
 COPY --from=build /app/apps/api/dist ./dist
 COPY --from=build /app/apps/api/package.json ./package.json
+COPY --from=build /app/apps/api/prisma ./prisma
 
 CMD ["node", "dist/server.js"]

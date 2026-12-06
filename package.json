@@ -7,6 +7,7 @@
     "build": "pnpm --recursive build",
     "test": "pnpm --recursive test",
     "lint": "pnpm --recursive lint",
-    "typecheck": "pnpm --recursive typecheck"
+    "typecheck": "pnpm --recursive typecheck",
+    "deploy:migrate": "pnpm --filter @todo-app/api prisma:migrate:deploy"
   }
 }
